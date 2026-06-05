@@ -1,0 +1,21 @@
+@if (!dismissed()) {
+  <div class="nudge ai-border">
+    <div class="nudge-close">
+      <ap-icon-button
+        type="stroked-transparent"
+        ariaLabel="Dismiss"
+        symbolId="close"
+        (onClick)="dismiss()"
+      />
+    </div>
+    <div class="nudge-head">
+      <i class="ap-icon-sparkles ai-text-gradient"></i>
+      <h3 class="nudge-title">Organize with groups</h3>
+    </div>
+    <p class="nudge-text">Structure your profiles by client, region or team for easier navigation.</p>
+    <a routerLink="/settings/groups" class="nudge-link">
+      <i class="ap-icon-view-grid"></i>
+      Set up groups
+    </a>
+  </div>
+}

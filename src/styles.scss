@@ -1,0 +1,52 @@
+// mode: angular · design-agogo · DS: @agorapulse/ui-components 20.4.30
+// Global styles. DS tokens + fonts + css-ui + icons are loaded via angular.json `styles`.
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--ref-color-grey-bg);
+  color: var(--ref-color-grey-100);
+  font-family: 'Averta', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+input,
+textarea,
+button {
+  font-family: inherit;
+}
+
+// ── AI surfaces — mermaid gradient border + text (reserved for AI) ──────────
+.ai-border {
+  position: relative;
+  border: 1px solid transparent;
+  border-radius: var(--ref-border-radius-md);
+  background:
+    linear-gradient(var(--ref-color-mermaid-10), var(--ref-color-mermaid-10)) padding-box,
+    linear-gradient(90deg, var(--ref-color-mermaid-gradient-from), var(--ref-color-mermaid-gradient-to)) border-box;
+}
+
+.ai-text-gradient {
+  background: linear-gradient(90deg, var(--ref-color-mermaid-gradient-from), var(--ref-color-mermaid-gradient-to));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+// icon-font baseline sizing helper
+i[class^='ap-icon-'],
+i[class*=' ap-icon-'] {
+  font-style: normal;
+  line-height: 1;
+  display: inline-flex;
+}

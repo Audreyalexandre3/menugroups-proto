@@ -1,0 +1,113 @@
+<div class="groups">
+  <app-left-rail active="none" />
+  <app-settings-nav />
+
+  <main class="groups-main">
+    <header class="groups-topbar">
+      <span class="topbar-title">Profile groups</span>
+    </header>
+
+    <div class="groups-scroll">
+      <section class="groups-card">
+        <div class="card-head">
+          <h2 class="card-title">Groups &amp; profiles</h2>
+          <p class="card-desc">
+            The order you arrange your profiles &amp; groups will determine how they appear across various
+            features, ensuring a streamlined navigation. Drag &amp; drop or select profiles to create groups.
+          </p>
+        </div>
+
+        <div class="toolbar">
+          <div class="toolbar-search">
+            <ap-input-search placeholder="Search a profile" />
+          </div>
+          <ap-button [config]="{ style: 'primary', color: 'blue' }" symbolId="folder">
+            Create new group
+          </ap-button>
+          @if (!aiOpen()) {
+            <ap-icon-button
+              type="stroked"
+              ariaLabel="Open AI grouping tool"
+              symbolId="sparkles"
+              [apTooltip]="'Open AI grouping tool'"
+              apTooltipPosition="top"
+              (onClick)="openAi()"
+            />
+          }
+        </div>
+
+        @if (aiOpen()) {
+          <div class="ai-block ai-border">
+            <div class="ai-close">
+              <ap-icon-button
+                type="stroked-transparent"
+                ariaLabel="Dismiss AI suggestions"
+                symbolId="close"
+                (onClick)="dismissAi()"
+              />
+            </div>
+
+            <div class="ai-title-row">
+              <h3 class="ai-title">AI group suggestion</h3>
+              <span class="ai-new">New</span>
+            </div>
+            <p class="ai-sub">Choose how you'd like to organize your profiles</p>
+
+            <div class="ai-options">
+              @for (opt of sortOptions; track opt.value) {
+                <ap-radio
+                  name="sortBy"
+                  [radioId]="'sort-' + opt.value"
+                  [value]="opt.value"
+                  [ngModel]="sortBy()"
+                  (ngModelChange)="setSortBy($event)"
+                >
+                  {{ opt.label }}
+                </ap-radio>
+              }
+            </div>
+
+            <div class="ai-actions">
+              <button type="button" class="ai-generate ai-border" [disabled]="generating()" (click)="generate()">
+                <i class="ap-icon-sparkles ai-text-gradient"></i>
+                <span class="ai-text-gradient">
+                  {{ generating() ? 'Generating…' : grouped() ? 'Re-generate groups' : 'Generate groups' }}
+                </span>
+              </button>
+              <a class="ai-how">See how it works <i class="ap-icon-external-link"></i></a>
+            </div>
+          </div>
+        }
+
+        <div class="profiles-area">
+          @if (grouped()) {
+            @for (g of groups(); track g.id) {
+              <app-group-section [group]="g" />
+            }
+          } @else {
+            @for (p of profiles; track p.id) {
+              <div class="ungrouped-row">
+                <i class="ap-icon-grab handle"></i>
+                <ap-checkbox name="ungrouped-{{ p.id }}" />
+                <ap-avatar [network]="p.network" size="32" [username]="p.name" [showInitials]="true" />
+                <div class="row-meta">
+                  <p class="row-name">{{ p.name }}</p>
+                  <p class="row-handle">{{ p.handle }}</p>
+                </div>
+                @if (p.isNew) {
+                  <span class="new-tag">New</span>
+                }
+                <ap-icon-button type="stroked-transparent" ariaLabel="More" symbolId="more" />
+              </div>
+            }
+          }
+        </div>
+      </section>
+    </div>
+
+    <footer class="save-bar">
+      <button type="button" class="discard">Discard changes</button>
+      <ap-button [config]="{ style: 'primary', color: 'orange' }">Save changes</ap-button>
+    </footer>
+  </main>
+</div>

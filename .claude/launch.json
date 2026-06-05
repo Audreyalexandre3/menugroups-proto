@@ -4,7 +4,7 @@
     {
       "name": "menugroups",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev", "--", "-p", "3007"],
+      "runtimeArgs": ["start", "--", "--port", "3007", "--host", "127.0.0.1"],
       "port": 3007
     }
   ]

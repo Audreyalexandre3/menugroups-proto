@@ -1,0 +1,251 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.groups {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--ref-color-white);
+}
+
+.groups-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  background: var(--ref-color-grey-bg);
+}
+
+.groups-topbar {
+  display: flex;
+  height: 60px;
+  flex-shrink: 0;
+  align-items: center;
+  border-bottom: 1px solid var(--ref-color-grey-10);
+  background: var(--ref-color-white);
+  padding: 0 24px;
+
+  .topbar-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ref-color-grey-100);
+  }
+}
+
+.groups-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+}
+
+.groups-card {
+  margin: 0 auto;
+  max-width: 700px;
+  border: 1px solid var(--ref-color-grey-10);
+  border-radius: var(--ref-border-radius-md);
+  background: var(--ref-color-white);
+  padding: 16px;
+}
+
+.card-head {
+  padding: 0 4px;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ref-color-grey-100);
+}
+
+.card-desc {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ref-color-grey-60);
+}
+
+// ── Toolbar ─────────────────────────────────────────────────────
+.toolbar {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  .toolbar-search {
+    flex: 1;
+  }
+
+  ap-input-search {
+    display: block;
+    width: 100%;
+  }
+}
+
+// ── AI block ────────────────────────────────────────────────────
+.ai-block {
+  position: relative;
+  margin-top: 12px;
+  padding: 16px;
+}
+
+.ai-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+
+.ai-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ai-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ref-color-grey-100);
+}
+
+.ai-new {
+  border-radius: var(--ref-border-radius-sm);
+  background: rgba(124, 109, 201, 0.15);
+  padding: 2px 6px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ref-color-purple-80);
+}
+
+.ai-sub {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--ref-color-grey-80);
+}
+
+.ai-options {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.ai-actions {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ai-generate {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--ref-color-white);
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: default;
+  }
+
+  i {
+    font-size: 15px;
+  }
+}
+
+.ai-how {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ref-color-electric-blue-100);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--ref-color-electric-blue-150);
+  }
+}
+
+// ── Profiles / groups area ──────────────────────────────────────
+.profiles-area {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ungrouped-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--ref-color-grey-10);
+  border-radius: var(--ref-border-radius-md);
+  padding: 10px 12px;
+
+  .handle {
+    color: var(--ref-color-grey-40);
+    cursor: grab;
+  }
+}
+
+.row-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.row-name {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ref-color-grey-100);
+}
+
+.row-handle {
+  margin: 0;
+  font-size: 12px;
+  color: var(--ref-color-grey-60);
+}
+
+.new-tag {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ref-color-electric-blue-100);
+}
+
+// ── Save bar ────────────────────────────────────────────────────
+.save-bar {
+  display: flex;
+  height: 64px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  border-top: 1px solid var(--ref-color-grey-10);
+  background: var(--ref-color-white);
+  padding: 0 24px;
+
+  .discard {
+    border: none;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ref-color-grey-80);
+    cursor: pointer;
+
+    &:hover {
+      color: var(--ref-color-grey-100);
+    }
+  }
+}

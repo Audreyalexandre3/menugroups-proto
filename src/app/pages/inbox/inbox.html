@@ -1,0 +1,143 @@
+<div class="inbox">
+  <app-left-rail active="inbox" />
+
+  <!-- Inbox sidebar -->
+  <aside class="inbox-sidebar">
+    <div class="sidebar-head">
+      <h1 class="page-title">Inbox</h1>
+      <ap-input-search placeholder="Search..." />
+    </div>
+
+    <div class="nudge-wrap">
+      <app-nudge-card />
+    </div>
+
+    <div class="profile-list">
+      @for (p of sidebarProfiles; track $index) {
+        <button type="button" class="profile-row">
+          <ap-avatar [network]="p.network" size="32" [username]="p.name" [showInitials]="true" />
+          <span class="profile-name">{{ p.name }}</span>
+          <span class="profile-count">{{ p.count }}</span>
+        </button>
+      }
+    </div>
+
+    <div class="sidebar-foot">
+      <span class="online">
+        <span class="dot"></span>
+        Online team members
+      </span>
+      <span class="more-members">+1</span>
+    </div>
+  </aside>
+
+  <!-- Review queue column -->
+  <section class="review-col">
+    <header class="review-head">
+      <ap-avatar network="facebook" size="32" username="Agorapulse" [showInitials]="true" />
+      <span class="review-title">Agorapulse Facebook</span>
+      <span class="review-sub">To review</span>
+      <button type="button" class="filter-pill">
+        <i class="ap-icon-filter"></i>
+        Filters
+        <span class="filter-count">1</span>
+      </button>
+    </header>
+
+    <div class="review-toolbar">
+      <span class="checkbox-placeholder"></span>
+      <i class="ap-icon-rounded-check"></i>
+      <span class="toolbar-actions">
+        <i class="ap-icon-search"></i>
+        <i class="ap-icon-ns-facebook_comment"></i>
+        <i class="ap-icon-sort-none"></i>
+      </span>
+    </div>
+
+    <div class="review-items">
+      @for (it of reviewItems; track $index) {
+        <article class="review-card">
+          @if (it.assigned) {
+            <div class="assigned-banner">
+              <span class="assigned-dot"></span>
+              Assigned to <strong>Tom W.</strong>
+            </div>
+          }
+          <div class="review-body">
+            <div class="review-row">
+              <ap-avatar network="facebook" size="32" [username]="it.name" [showInitials]="true" />
+              <span class="review-name">{{ it.name }}</span>
+              <span class="review-time">{{ it.time }}</span>
+              <i class="ap-icon-ns-facebook_comment"></i>
+            </div>
+            <p class="review-text">{{ it.text }}</p>
+            <div class="review-foot">
+              <span class="sentiment"><span class="sentiment-dot"></span> Positive</span>
+              <span class="review-icons">
+                <i class="ap-icon-heart"></i>
+                <i class="ap-icon-rounded-check"></i>
+              </span>
+            </div>
+          </div>
+        </article>
+      }
+      <p class="items-count">3 items</p>
+    </div>
+  </section>
+
+  <!-- Conversation column -->
+  <section class="conv-col">
+    <div class="conv-banner"></div>
+    <div class="conv-meta">
+      <div class="conv-meta-row">
+        <span class="likes"><i class="ap-icon-heart_fill"></i> 12</span>
+        <a class="view-link">View on f</a>
+      </div>
+      <div class="conv-actions">
+        <button type="button"><i class="ap-icon-reply"></i> Reply</button>
+        <button type="button"><i class="ap-icon-heart"></i> Like</button>
+      </div>
+    </div>
+
+    <div class="conv-body">
+      <div class="replies-head">
+        <span class="replies-title">Replies</span>
+        <a class="prev-comments">Previous comments</a>
+      </div>
+
+      <div class="reply-card">
+        <div class="reply-row">
+          <ap-avatar network="facebook" size="32" username="Ada Lux" [showInitials]="true" />
+          <div>
+            <p class="reply-name">Ada Lux</p>
+            <p class="reply-date">Jun 14 2023, 11h23</p>
+          </div>
+          <i class="ap-icon-cog"></i>
+        </div>
+        <p class="reply-text">
+          I was going to tell a joke about time travel, but you really didn't like it. Too bad...
+        </p>
+        <div class="reply-foot">
+          <span class="sentiment"><span class="sentiment-dot"></span> Positive</span>
+          <a class="view-link">View on f</a>
+        </div>
+      </div>
+
+      <div class="conv-actions bordered">
+        <button type="button"><i class="ap-icon-reply"></i> Reply</button>
+        <button type="button"><i class="ap-icon-heart"></i> Like</button>
+        <button type="button"><i class="ap-icon-rounded-check"></i> Review</button>
+      </div>
+
+      <div class="reply-box">
+        <textarea rows="2" placeholder="Write a reply here..."></textarea>
+        <div class="reply-box-foot">
+          <span class="char-count">2000</span>
+          <ap-button [config]="{ style: 'primary', color: 'blue' }">Send</ap-button>
+        </div>
+      </div>
+
+      <button type="button" class="add-label"><i class="ap-icon-plus"></i> Add label</button>
+    </div>
+  </section>
+</div>

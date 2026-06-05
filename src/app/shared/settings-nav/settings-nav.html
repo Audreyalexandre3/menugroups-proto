@@ -1,0 +1,24 @@
+<aside class="settings-nav">
+  <div class="settings-nav-head">
+    <div class="head-row">
+      <ap-icon-button type="stroked-transparent" ariaLabel="Back" symbolId="arrow-left" routerLink="/" />
+      <span class="head-title">Settings</span>
+    </div>
+    <ap-input-search placeholder="Search settings..." />
+  </div>
+
+  <div class="settings-nav-body">
+    @for (sec of sections; track sec.title) {
+      <div class="nav-section">
+        <div class="section-head">
+          <span class="emoji">{{ sec.emoji }}</span>
+          <span class="section-title">{{ sec.title }}</span>
+          <i class="ap-icon-chevron-up"></i>
+        </div>
+        @for (item of sec.items; track item) {
+          <div class="nav-item" [class.active]="item === sec.activeItem">{{ item }}</div>
+        }
+      </div>
+    }
+  </div>
+</aside>

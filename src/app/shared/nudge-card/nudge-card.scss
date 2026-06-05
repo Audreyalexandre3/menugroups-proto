@@ -1,0 +1,61 @@
+:host {
+  display: block;
+}
+
+.nudge {
+  position: relative;
+  background: var(--ref-color-white);
+  padding: 12px;
+  box-shadow: 0 1px 2px rgba(52, 69, 99, 0.08);
+}
+
+.nudge-close {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+}
+
+.nudge-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-right: 24px;
+
+  i {
+    font-size: 16px;
+  }
+}
+
+.nudge-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ref-color-grey-100);
+}
+
+.nudge-text {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--ref-color-grey-80);
+}
+
+.nudge-link {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ref-color-electric-blue-100);
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--ref-color-electric-blue-150);
+  }
+
+  i {
+    font-size: 13px;
+  }
+}

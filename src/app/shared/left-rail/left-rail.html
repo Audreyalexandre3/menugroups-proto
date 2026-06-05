@@ -1,0 +1,35 @@
+<nav class="rail">
+  <div class="rail-logo" aria-label="Agorapulse">
+    <i class="ap-icon-megaphone"></i>
+  </div>
+
+  <div class="rail-workspace">W</div>
+
+  @for (item of items; track item.key) {
+    @if (item.link) {
+      <a
+        [routerLink]="item.link"
+        [attr.aria-label]="item.key"
+        class="rail-item"
+        [class.active]="active() === item.key"
+      >
+        <i [class]="item.icon"></i>
+      </a>
+    } @else {
+      <button type="button" [attr.aria-label]="item.key" class="rail-item">
+        <i [class]="item.icon"></i>
+      </button>
+    }
+  }
+
+  <div class="rail-bottom">
+    <button type="button" aria-label="Compose" class="rail-item compose">
+      <i class="ap-icon-plus"></i>
+    </button>
+    <button type="button" aria-label="Notifications" class="rail-item notif">
+      <i class="ap-icon-bell"></i>
+      <span class="badge">23</span>
+    </button>
+    <span class="rail-avatar"></span>
+  </div>
+</nav>

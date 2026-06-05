@@ -1,0 +1,45 @@
+<div class="group-section">
+  <div class="group-head">
+    <i class="ap-icon-grab handle"></i>
+    <i class="ap-icon-folder"></i>
+    <span class="group-name">{{ group().name }}</span>
+    <span class="group-count">· {{ profiles().length }} profiles</span>
+    <div class="group-actions">
+      <ap-button [config]="{ style: 'stroked', color: 'grey' }" symbolId="plus">Add profiles</ap-button>
+      <ap-icon-button type="stroked" ariaLabel="Edit group" symbolId="pen" />
+      <ap-icon-button type="stroked" ariaLabel="More" symbolId="more" />
+      <ap-icon-button
+        type="stroked"
+        [ariaLabel]="open() ? 'Collapse' : 'Expand'"
+        [symbolId]="open() ? 'chevron-up' : 'chevron-down'"
+        (onClick)="toggle()"
+      />
+    </div>
+  </div>
+
+  @if (open()) {
+    <div class="group-body">
+      <label class="select-all">
+        <ap-checkbox name="select-all-{{ group().id }}" />
+        Select all profiles
+      </label>
+      <div class="profile-rows">
+        @for (p of profiles(); track p.id) {
+          <div class="profile-row">
+            <i class="ap-icon-grab handle"></i>
+            <ap-checkbox name="profile-{{ group().id }}-{{ p.id }}" />
+            <ap-avatar [network]="p.network" size="32" [username]="p.name" [showInitials]="true" />
+            <div class="profile-meta">
+              <p class="profile-name">{{ p.name }}</p>
+              <p class="profile-handle">{{ p.handle }}</p>
+            </div>
+            @if (p.isNew) {
+              <span class="new-tag">New</span>
+            }
+            <ap-icon-button type="stroked-transparent" ariaLabel="More" symbolId="more" />
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>
