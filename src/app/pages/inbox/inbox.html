@@ -5,22 +5,20 @@
   <aside class="inbox-sidebar">
     <div class="sidebar-head">
       <h1 class="page-title">Inbox</h1>
-      <ap-input-search placeholder="Search..." />
     </div>
 
     <div class="nudge-wrap">
       <app-nudge-card />
     </div>
 
-    <div class="profile-list">
-      @for (p of sidebarProfiles; track $index) {
-        <button type="button" class="profile-row">
-          <ap-avatar [network]="p.network" size="32" [username]="p.name" [showInitials]="true" />
-          <span class="profile-name">{{ p.name }}</span>
-          <span class="profile-count">{{ p.count }}</span>
-        </button>
-      }
-    </div>
+    <ap-nav-selector
+      class="inbox-nav"
+      [navSelectorEntries]="navEntries"
+      [translatedTexts]="navTexts"
+      [(selectedEntryUids)]="selectedProfileUids"
+      [embedded]="true"
+      [forceExpanded]="true"
+    />
 
     <div class="sidebar-foot">
       <span class="online">

@@ -1,35 +1,78 @@
-<nav class="rail">
-  <div class="rail-logo" aria-label="Agorapulse">
-    <i class="ap-icon-megaphone"></i>
+<nav class="nav">
+  <!-- Top -->
+  <div class="nav-top">
+    <header class="nav-header">
+      <div class="logo">
+        <span class="logo-agora">agora</span><span class="logo-pulse">pulse</span>
+      </div>
+
+      <button type="button" class="entity-selector" aria-label="Switch workspace">
+        <span class="entity-avatar square">W</span>
+        <span class="entity-name">Workspace 1</span>
+      </button>
+    </header>
+
+    <div class="nav-entries">
+      @for (f of features; track f.key) {
+        @if (f.link) {
+          <a
+            [routerLink]="f.link"
+            class="entry"
+            [class.active]="active() === f.key"
+            [attr.aria-current]="active() === f.key ? 'page' : null"
+          >
+            <span class="entry-icon">
+              <i [class]="f.icon"></i>
+              @if (f.hasBadge) {
+                <span class="entry-badge"></span>
+              }
+            </span>
+            <span class="entry-label">{{ f.label }}</span>
+          </a>
+        } @else {
+          <button type="button" class="entry" [class.active]="active() === f.key">
+            <span class="entry-icon">
+              <i [class]="f.icon"></i>
+            </span>
+            <span class="entry-label">{{ f.label }}</span>
+            @if (f.hasDropdown) {
+              <i class="ap-icon-chevron-down entry-chevron"></i>
+            }
+          </button>
+        }
+      }
+    </div>
   </div>
 
-  <div class="rail-workspace">W</div>
+  <!-- Bottom -->
+  <div class="nav-bottom">
+    <div class="create-wrap">
+      <ap-button [config]="{ style: 'stroked', color: 'blue' }" symbolId="paper-plane">
+        Create post
+      </ap-button>
+    </div>
 
-  @for (item of items; track item.key) {
-    @if (item.link) {
-      <a
-        [routerLink]="item.link"
-        [attr.aria-label]="item.key"
-        class="rail-item"
-        [class.active]="active() === item.key"
-      >
-        <i [class]="item.icon"></i>
-      </a>
-    } @else {
-      <button type="button" [attr.aria-label]="item.key" class="rail-item">
-        <i [class]="item.icon"></i>
+    <div class="nav-footer">
+      <div class="option-entries">
+        <button type="button" class="entry">
+          <span class="entry-icon"><i class="ap-icon-bell"></i></span>
+          <span class="entry-label">Notifications</span>
+          <ap-counter color="orange" [notif]="true" [background]="true">23</ap-counter>
+        </button>
+        <button type="button" class="entry">
+          <span class="entry-icon"><i class="ap-icon-plus"></i></span>
+          <span class="entry-label">Add user/profile</span>
+        </button>
+        <button type="button" class="entry">
+          <span class="entry-icon"><i class="ap-icon-question"></i></span>
+          <span class="entry-label">Help &amp; resources</span>
+        </button>
+      </div>
+
+      <button type="button" class="entity-selector" aria-label="Account menu">
+        <span class="entity-avatar round"></span>
+        <span class="entity-name">Dillem Wafoe</span>
       </button>
-    }
-  }
-
-  <div class="rail-bottom">
-    <button type="button" aria-label="Compose" class="rail-item compose">
-      <i class="ap-icon-plus"></i>
-    </button>
-    <button type="button" aria-label="Notifications" class="rail-item notif">
-      <i class="ap-icon-bell"></i>
-      <span class="badge">23</span>
-    </button>
-    <span class="rail-avatar"></span>
+    </div>
   </div>
 </nav>

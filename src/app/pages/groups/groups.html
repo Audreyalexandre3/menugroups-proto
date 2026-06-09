@@ -68,12 +68,14 @@
             </div>
 
             <div class="ai-actions">
-              <button type="button" class="ai-generate ai-border" [disabled]="generating()" (click)="generate()">
-                <i class="ap-icon-sparkles ai-text-gradient"></i>
-                <span class="ai-text-gradient">
-                  {{ generating() ? 'Generating…' : grouped() ? 'Re-generate groups' : 'Generate groups' }}
-                </span>
-              </button>
+              <ap-button
+                [config]="{ style: 'mermaid' }"
+                symbolId="sparkles"
+                [loading]="generating()"
+                (click)="generate()"
+              >
+                {{ grouped() ? 'Re-generate groups' : 'Generate groups' }}
+              </ap-button>
               <a class="ai-how">See how it works <i class="ap-icon-external-link"></i></a>
             </div>
           </div>

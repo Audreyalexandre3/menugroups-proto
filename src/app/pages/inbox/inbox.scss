@@ -21,11 +21,13 @@
 
 .sidebar-head {
   padding: 16px 16px 0;
+}
 
-  ap-input-search {
-    display: block;
-    margin-top: 12px;
-  }
+.inbox-nav {
+  display: block;
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
 }
 
 .page-title {

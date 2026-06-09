@@ -1,17 +1,16 @@
 // mode: angular · design-agogo · DS: @agorapulse/ui-components 20.4.30
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { AvatarComponent } from '@agorapulse/ui-components/avatar';
 import { ButtonComponent } from '@agorapulse/ui-components/button';
-import { InputSearchComponent } from '@agorapulse/ui-components/input-search';
+import {
+  NavSelectorComponent,
+  type NavSelectorEntry,
+  type NavSelectorLeaf,
+  type NavSelectorTranslatedTexts,
+} from '@agorapulse/ui-components/nav-selector';
 import { LeftRailComponent } from '../../shared/left-rail/left-rail';
 import { NudgeCardComponent } from '../../shared/nudge-card/nudge-card';
 import type { Network } from '../../core/data';
-
-interface SidebarProfile {
-  name: string;
-  network: Network;
-  count: number;
-}
 
 interface ReviewItem {
   name: string;
@@ -20,27 +19,60 @@ interface ReviewItem {
   assigned: boolean;
 }
 
+function leaf(uid: string, alias: string, network: Network, counter: number): NavSelectorLeaf {
+  return {
+    type: 'LEAF',
+    uid,
+    alias,
+    pictureUrl: null,
+    counter,
+    missingPermission: false,
+    network,
+    disableReason: null,
+    tokenInvalid: false,
+    featureLocked: false,
+    startSymbolId: null,
+    startDotColor: null,
+    details: [],
+    actions: [],
+  };
+}
+
 @Component({
   selector: 'app-inbox',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AvatarComponent, ButtonComponent, InputSearchComponent, LeftRailComponent, NudgeCardComponent],
+  imports: [AvatarComponent, ButtonComponent, NavSelectorComponent, LeftRailComponent, NudgeCardComponent],
   templateUrl: './inbox.html',
   styleUrl: './inbox.scss',
 })
 export class InboxComponent {
-  readonly sidebarProfiles: SidebarProfile[] = [
-    { name: 'Profile name - FR', network: 'facebook', count: 3 },
-    { name: 'Profile name - SP', network: 'facebook', count: 1 },
-    { name: 'Profile name - IT', network: 'facebook', count: 3 },
-    { name: 'Profile name - FR', network: 'instagram', count: 1 },
-    { name: 'Profile name - SP', network: 'instagram', count: 3 },
-    { name: 'Profile name - IT', network: 'instagram', count: 1 },
-    { name: 'Profile name - FR', network: 'pinterest', count: 3 },
-    { name: 'Profile name - FR', network: 'linkedin', count: 1 },
-    { name: 'Profile name - FR', network: 'pinterest', count: 3 },
-    { name: 'Profile name - IT', network: 'pinterest', count: 1 },
+  readonly navEntries: NavSelectorEntry[] = [
+    leaf('sp-1', 'Profile name - FR', 'facebook', 3),
+    leaf('sp-2', 'Profile name - SP', 'facebook', 1),
+    leaf('sp-3', 'Profile name - IT', 'facebook', 3),
+    leaf('sp-4', 'Profile name - FR', 'instagram', 1),
+    leaf('sp-5', 'Profile name - SP', 'instagram', 3),
+    leaf('sp-6', 'Profile name - IT', 'instagram', 1),
+    leaf('sp-7', 'Profile name - FR', 'pinterest', 3),
+    leaf('sp-8', 'Profile name - FR', 'linkedin', 1),
+    leaf('sp-9', 'Profile name - FR', 'pinterest', 3),
+    leaf('sp-10', 'Profile name - IT', 'pinterest', 1),
   ];
+
+  readonly selectedProfileUids = signal<string[]>(['sp-1']);
+
+  readonly navTexts: NavSelectorTranslatedTexts = {
+    title: 'Profiles',
+    only: 'only',
+    groupTokenInvalid: 'A profile in this group needs reconnection',
+    tokenInvalid: 'This profile needs reconnection',
+    featureLocked: 'Upgrade to unlock',
+    searchPlaceholder: 'Search a profile',
+    noResults: 'No results found',
+    viewMore: 'View more',
+    viewLess: 'View less',
+  };
 
   readonly reviewItems: ReviewItem[] = [
     {
